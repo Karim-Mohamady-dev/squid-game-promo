@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Anton", "Cairo", system-ui, sans-serif;
+  --color-game-pink: #ff2d78;
+  --color-game-pink-dark: #d61a60;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); background: #000; }
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, span, dd { text-wrap: pretty; }
+
+/* Guard gently floats in the hero */
+@keyframes guard-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.guard-float { animation: guard-float 4s ease-in-out infinite; }
+
+/* Cards flip in when a round starts */
+@keyframes card-in {
+  0% { transform: rotateY(90deg) scale(0.9); opacity: 0; }
+  100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+}
+.card-in { animation: card-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Pink band slides its letters across */
+@keyframes band-slide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.band-track { animation: band-slide 18s linear infinite; }
+
+/* Result pops in */
+@keyframes result-pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.result-pop { animation: result-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .guard-float, .card-in, .band-track, .result-pop { animation: none; opacity: 1; }
+}
